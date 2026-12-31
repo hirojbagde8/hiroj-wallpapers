@@ -1,0 +1,20 @@
+05:45:47 installed
+05:46:19 ui_home 74706
+05:47:00 ui_next 1393211
+05:47:16 ui_browse 797051
+05:47:26 ui_browse2 1070464
+05:47:36 ui_create 394499
+05:47:47 ui_settings 424578
+05:47:54 ui_settings2 368764
+05:48:06 drawn 0
+05:48:19 drawn 0
+05:48:31 drawn 0
+05:48:43 drawn 0
+05:48:55 drawn 0
+05:49:07 drawn 0
+05:49:20 drawn 0
+05:49:32 drawn 0
+05:49:44 drawn 0
+05:49:56 drawn 0
+05:50:08 drawn 0
+05:50:20 drawn 0
