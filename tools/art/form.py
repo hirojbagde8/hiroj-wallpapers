@@ -421,7 +421,7 @@ def island():
     return assemble('island', build, bg, near=-2.2, far=2.2)
 
 
-@scene('Pastel Arches', c1=-1, c2=-10837, font='outfit', weight=800, size=.92, stretch=1.45, y=.215, fx=1)
+@scene('Pastel Arches', c1=-7459003, c2=-2596785, font='outfit', weight=800, size=.70, stretch=1.7, x=.62, y=.17, fx=1)
 def arches():
     def build():
         studio(world='#ffd9d0', power=.55, look_from=(0, 5), dist=26)

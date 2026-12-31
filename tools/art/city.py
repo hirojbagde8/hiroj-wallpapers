@@ -347,7 +347,7 @@ def jelly():
     return s
 
 
-@scene('Sakura Moon', cat='Nature', c1=-1, c2=-18751, font='shoulders', weight=900, size=.94, stretch=1.6, y=.285, fx=5)
+@scene('Sakura Moon', cat='Nature', c1=-1, c2=-18751, font='shoulders', weight=900, size=.94, stretch=1.6, y=.215, fx=5)
 def sakura():
     s = Scene(ramp(V, (0, '#101638'), (.4, '#35336e'), (.7, '#8a5a90'), (1, '#e79aa8')))
     s.add(stars(500, 9, bottom=.5) * .8)
@@ -487,7 +487,7 @@ def cabin():
     return s
 
 
-@scene('Morpho', cat='Art', c1=-1, c2=-9449473, font='anton', size=.94, stretch=1.4, y=.22, fx=1)
+@scene('Morpho', cat='Art', c1=-1, c2=-9449473, font='anton', size=.94, stretch=1.4, y=.185, fx=1)
 def morpho():
     s = Scene(ramp(V, (0, '#0a1f1c'), (.5, '#0f3a34'), (1, '#050f12')))
     r = np.random.default_rng(3)

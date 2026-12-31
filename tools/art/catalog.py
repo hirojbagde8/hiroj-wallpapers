@@ -3,7 +3,7 @@ from build import *
 
 # The order in the app: a different kind each time you swipe.
 ORDER = '''taj azure lotus island sail neon frost gold aurora peacock earthrise orbs sakura retro diwali amethyst dunes corona ribbon alpine
-           kitsune shikara jelly knot sealink mars balloons halos palm paper lighthouse dahlia ghats comet arches pines crimson suns
+           kitsune shikara jelly kites knot sealink mars balloons halos palm paper lighthouse dahlia ghats comet arches pines crimson suns
            candy cabin morpho marble volcano ember cubes cranes penguin rocks noir'''.split()
 
 # Designs around the three Creative Commons pictures (see THIRD_PARTY.md); the settings come from Bloom, MIT.

@@ -421,3 +421,97 @@ def shikara():
     w2 = sm(.60, .80, fbm(34, 61, 4, .6, aspect=.06)) * d
     s.front(hexc('#ffe6cc'), w2 * .28, None or .5 + .4 * d)
     return s
+
+
+@scene('Kite Festival', c1=-1, c2=-12640, font='righteous', size=.92, stretch=1.45, y=.215, fx=1)
+def kites():
+    """Uttarayan: the sky full of kites over old rooftops."""
+    s = Scene(ramp(V / .8, (0, '#1f6fb8'), (.35, '#6db8dc'), (.65, '#ffd9a0'), (.88, '#ff9a5c'), (1, '#e8604f')))
+    s.add((halo(820, 1500, 330, 2.1) * .7)[..., None] * hexc('#ffe0a0'))
+    s.back(hexc('#fff4d0'), disc(820, 1500, 130, 3), .04)
+    k, n = clouds(33, 1.8, .2, .5, .78)
+    s.back(ramp(V / .7, (0, '#dff0fa'), (1, '#ffe2bd')), k * .6 * sm(1650, 500, Y), .06)
+    r = np.random.default_rng(21)
+    sets = [('#e8344e', '#ffd23f'), ('#1f9e8f', '#fff3d6'), ('#7a3fc0', '#ffb02e'), ('#ff7a1f', '#ffffff'), ('#1f5fc4', '#ff5f8a'), ('#d62f7f', '#7fe0d0')]
+
+    def kite(p, x, y, z, rot, c, kind, wire=True):
+        co, si = np.cos(rot), np.sin(rot)
+        q = lambda a, b: (x + (a * co - b * si) * z, y + (a * si + b * co) * z)
+        T, R, B, L = (0, -1.0), (.92, -.02), (0, 1.0), (-.92, -.02)
+        c0, c1 = c
+        if wire:
+            ex, ey = x + r.uniform(-260, 260) - 120, 2330
+            p.curve([q(0, .1), ((x + ex) / 2 + 60, (y + ey) / 2 + 120), (ex, ey)], max(1.2, z * .010), c='#fff6e4', a=.55)
+        p.poly([q(*T), q(*R), q(*B), q(*L)], c=c0)
+        if kind == 0:
+            p.poly([q(*T), q(*R), q(0, 0)], c=c1); p.poly([q(*B), q(*L), q(0, 0)], c=c1)
+        elif kind == 1:
+            p.poly([q(0, -.62), q(.56, 0), q(0, .62), q(-.56, 0)], c=c1); p.poly([q(0, -.30), q(.27, 0), q(0, .30), q(-.27, 0)], c=c0)
+        elif kind == 2:
+            p.poly([q(*L), q(-.46, -.51), q(.46, .49), q(*B)], c=c1); p.circle(*q(.30, -.34), z * .15, c=c1)
+        else:
+            p.poly([q(*T), q(*B), q(*L)], c=c1); p.circle(*q(0, -.05), z * .26, c='#fff3d6'); p.circle(*q(0, -.05), z * .15, c=c0)
+        p.poly([q(0, .80), q(.24, 1.22), q(0, 1.12), q(-.24, 1.22)], c=c1)
+        # The light comes through the paper; the two sticks show.
+        p.poly([q(*T), q(*R), q(*B), q(*L)], grad=(q(-.5, -.7), q(.6, .7), [(0, '#ffffff', .34), (.5, '#ffffff', .0), (1, '#3a0f3a', .30)]))
+        p.curve([q(*T), q(*B)], max(1.4, z * .022), smooth=False, c='#6b3a22', a=.8)
+        p.curve([q(*L), q(-.5, -.30), q(0, -.42), q(.5, -.30), q(*R)], max(1.4, z * .020), c='#6b3a22', a=.8)
+        pts = []
+        for i in range(24):
+            t = i / 23
+            a, b = np.sin(t * 9) * .13 * t, 1.12 + t * 1.5
+            pts.append(q(a, b))
+        p.curve(pts, max(1.2, z * .014), c=c0, a=.9)
+        for i in range(5, 24, 5):
+            a, b = pts[i]
+            p.poly([(a, b), (a - z * .11, b - z * .07), (a - z * .11, b + z * .07)], c=c1); p.poly([(a, b), (a + z * .11, b - z * .07), (a + z * .11, b + z * .07)], c=c1)
+
+    p = Pen()
+    for i in range(34):
+        kite(p, r.random() * W, 120 + 1350 * r.random() ** 1.1, 12 + 20 * r.random(), r.normal(.15, .4), sets[int(r.random() * 5.99)], int(r.random() * 3.99), False)
+    q, a = p.get()
+    s.back(mix(q, hexc('#cfe6f2'), .25), a, .2)
+    p = Pen()
+    for x, y, z, rot, c, kd in ((1040, 980, 92, .50, 1, 1), (150, 1010, 78, -.35, 2, 2), (930, 1290, 60, -.2, 4, 0), (330, 1420, 52, .3, 3, 3), (90, 480, 46, .25, 5, 1)):
+        kite(p, x, y, z, rot, sets[c], kd)
+    q, a = p.get()
+    s.front(q, a, .3)
+    # Rooftops, tier on tier.
+    def row(y, c0, c1, win, sd, dep, z):
+        rr = np.random.default_rng(sd)
+        p = Pen()
+        x = -30
+        while x < W + 20:
+            w = (120 + 130 * rr.random()) * z; t = y - (30 + 170 * rr.random()) * z
+            g = ((x, 0), (x + w, 0), [(0, c0), (.8, c1), (1, c0)])
+            p.rect(x, t, x + w + 2, H, 0, grad=g)
+            p.rect(x - 5 * z, t - 9 * z, x + w + 5 * z, t + 5 * z, 2, c=c1)
+            for i in range(int(w / (13 * z))):
+                arch(p, x + (i + .5) * 13 * z, t - 8 * z, 4.6 * z, 17 * z, c=c0)
+            kd = rr.random()
+            if kd < .55:
+                cx = x + w * (.3 + .4 * rr.random()); m = 30 * z
+                for q_ in (-1, -.34, .34, 1):
+                    p.curve([(cx + q_ * m, t - 8 * z), (cx + q_ * m, t - 66 * z)], 6 * z, smooth=False, c=c1)
+                p.rect(cx - m * 1.3, t - 74 * z, cx + m * 1.3, t - 64 * z, 2, c=c1)
+                dome(p, cx, t - 72 * z, m * 1.1, [c1, c1, c0, '#ffe2a0'], light=1, tall=1.0)
+            n = int(w / (46 * z))
+            for i in range(n):
+                for j in range(int(5 / z) + 2):
+                    bx, by = x + (i + .5) * w / n, t + (74 + 84 * j) * z
+                    if by < H:
+                        arch(p, bx, by, 13 * z, 46 * z, c=win if rr.random() < .36 else c0)
+                        p.rect(bx - 17 * z, by, bx + 17 * z, by + 5 * z, 1, c=c1)
+            x += w + 3
+        q, a = p.get()
+        s.front(q, a, dep)
+    row(1900, '#a8504e', '#e08a62', '#ffe2a0', 4, .35, .8)
+    s.front(hexc('#ffb67e'), sm(1700, 2150, Y) * .45 * s.A * (s.DF < .4), .36)
+    row(2060, '#6b2c4a', '#b0504f', '#ffd98a', 9, .55, 1.1)
+    row(2290, '#35163a', '#6e2a4c', '#ffcf70', 15, .8, 1.5)
+    s.front(hexc('#1a0a24'), sm(2150, 2500, Y) * .6 * s.A, .85)
+    p = Pen()
+    kite(p, 470, 1010, 330, .30, sets[0], 1)
+    q, a = p.get()
+    s.front(q, a, .95)
+    return s
