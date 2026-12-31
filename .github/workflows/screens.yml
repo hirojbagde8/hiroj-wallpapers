@@ -1,7 +1,7 @@
 name: Screenshots
 
 # Runs the app on an emulator, checks that it starts, and has it draw every wallpaper with its real clock.
-# The pictures land on the branch "screens".
+# The pictures land on the branches "screens-...".
 on:
   workflow_dispatch:
   push:
@@ -10,9 +10,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: screens
+  cancel-in-progress: true
+
 jobs:
   shots:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, gpu: swangle_indirect }
+          - { api: 35, gpu: swangle_indirect }
+          - { api: 30, gpu: swiftshader_indirect }
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -26,17 +37,17 @@ jobs:
       - run: chmod +x gradlew tools/screens.sh && ./gradlew --no-daemon assembleDebug -Pemulator
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-snapshot-save -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
           script: ./tools/screens.sh
       - name: Keep the pictures
         if: always()
         run: |
-          cd shots && git init -q -b screens && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd shots && git init -q -b out && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Screenshots of ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screens
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:screens-${{ matrix.api }}
