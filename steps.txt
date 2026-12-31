@@ -1,0 +1,69 @@
+05:22:20 installed
+05:23:11 ui_home 0
+05:23:21 ui_next 0
+05:23:36 ui_browse 0
+05:23:44 ui_browse2 0
+05:23:54 ui_create 0
+05:24:04 ui_settings 0
+05:24:10 ui_settings2 0
+05:24:23 drawn 
+05:24:55 drawn 
+05:25:27 drawn 
+05:25:59 drawn 
+05:26:31 drawn 
+05:27:03 drawn 
+05:27:35 drawn 
+05:28:07 drawn 
+05:28:39 drawn 
+05:29:11 drawn 
+05:29:43 drawn 
+05:30:15 drawn 
+05:30:47 drawn 
+05:31:19 drawn 
+05:31:51 drawn 
+05:32:23 drawn 
+05:32:55 drawn 
+05:33:27 drawn 
+05:33:59 drawn 
+05:34:31 drawn 
+05:35:03 drawn 
+05:35:35 drawn 
+05:36:07 drawn 
+05:36:39 drawn 
+05:37:11 drawn 
+05:37:43 drawn 
+05:38:15 drawn 
+05:38:47 drawn 
+05:39:19 drawn 
+05:39:51 drawn 
+05:40:23 drawn 
+05:40:55 drawn 
+05:41:27 drawn 
+05:41:59 drawn 
+05:42:31 drawn 
+05:43:03 drawn 
+05:43:35 drawn 
+05:44:07 drawn 
+05:44:39 drawn 
+05:45:11 drawn 
+05:45:43 drawn 
+05:46:15 drawn 
+05:46:47 drawn 
+05:47:19 drawn 
+05:47:51 drawn 
+05:48:23 drawn 
+05:48:55 drawn 
+05:49:27 drawn 
+05:49:59 drawn 
+05:50:31 drawn 
+05:51:03 drawn 
+05:51:35 drawn 
+05:52:07 drawn 
+05:52:39 drawn 
+05:53:11 drawn 
+05:53:43 drawn 
+05:54:15 drawn 
+05:54:47 drawn 
+05:55:19 drawn 
+05:55:51 drawn 
+05:57:11 done
