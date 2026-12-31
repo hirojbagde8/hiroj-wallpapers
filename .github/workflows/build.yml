@@ -1,0 +1,59 @@
+name: Build the app
+
+on:
+  push:
+    branches: [main, setup]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v6
+
+      # With the two secrets set, every version carries the same signature and installs over the last one.
+      # Without them the app is signed with a key made for this one build: it works, but the next version
+      # can only be installed after removing the old one.
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p ~/hiroj-keys && cd ~/hiroj-keys
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.jks
+            echo "SIGNED=permanent" >> "$GITHUB_ENV"
+          else
+            KEYSTORE_PASSWORD=$(openssl rand -hex 16)
+            echo "::add-mask::$KEYSTORE_PASSWORD"
+            keytool -genkeypair -keystore release.jks -storetype PKCS12 -alias hiroj -keyalg RSA -keysize 3072 -validity 12000 -dname "CN=Hiroj Wallpapers" -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD"
+            echo "SIGNED=temporary" >> "$GITHUB_ENV"
+          fi
+          printf 'storeFile=release.jks\nkeyAlias=hiroj\nstorePassword=%s\nkeyPassword=%s\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > keystore.properties
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/HirojWallpapers.apk
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)"/apksigner verify --print-certs out/HirojWallpapers.apk
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)"/aapt2 dump badging out/HirojWallpapers.apk | grep -E "^package|application-label:|sdkVersion|native-code"
+          ls -la out
+
+      - uses: actions/upload-artifact@v7
+        with: { name: HirojWallpapers, path: out/HirojWallpapers.apk }
+
+      # A new version number in app/build.gradle makes a new release.
+      - name: Release
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(sed -n "s/.*versionName '\([0-9.]*\)'.*/\1/p" app/build.gradle | head -1)
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V is already out"; exit 0; fi
+          gh release create "v$V" out/HirojWallpapers.apk --target "$GITHUB_SHA" --title "Hiroj Wallpapers $V" --notes-file docs/release.md

@@ -1,0 +1,11 @@
+[
+ {"title": "Hiroj Wallpapers", "by": "Hiroj", "licence": "built on Bloom by Amit Tiwari. Code under the MIT licence, (c) 2026 Amit Tiwari and Hiroj", "page": "https://github.com/hirojbagde8/hiroj-wallpapers/blob/main/LICENSE"},
+ {"title": "Bloom, the app this one is built on", "by": "Amit Tiwari", "licence": "MIT licence", "page": "https://github.com/amit-tiwari26/bloom"},
+ {"title": "46 wallpapers: Nature, Space, India, City, 3D and Art", "by": "Hiroj Wallpapers", "licence": "drawn by code for this app, (c) 2026 Hiroj", "page": "https://github.com/hirojbagde8/hiroj-wallpapers"},
+ {"title": "Anime-style self-portrait (Frost, Crimson)", "by": "VulcanSphere", "licence": "CC BY 4.0, cropped, extended and split into layers", "page": "https://commons.wikimedia.org/wiki/File:VulcanSphere_Alter_Anime-style_Self-portrait_(AnimagineXL_4.0_+_Flux.1_Kontext).webp"},
+ {"title": "Arch-tan (Root)", "by": "Ravimo", "licence": "CC BY 4.0, cropped, extended and split into layers", "page": "https://commons.wikimedia.org/wiki/File:Arch-tan.jpg"},
+ {"title": "Pleroma-fox-tan (Kitsune; new background, same licence)", "by": "Pleroma Social", "licence": "CC BY-SA 4.0, cropped and split into layers", "page": "https://commons.wikimedia.org/wiki/File:Pleroma-fox-tan-shy.png"},
+ {"title": "Fonts from Google Fonts", "by": "their designers", "licence": "SIL Open Font License 1.1", "page": "https://fonts.google.com"},
+ {"title": "Depth Anything V2 Small", "by": "Lihe Yang and others", "licence": "Apache 2.0", "page": "https://github.com/DepthAnything/Depth-Anything-V2"},
+ {"title": "ONNX Runtime", "by": "Microsoft", "licence": "MIT", "page": "https://github.com/microsoft/onnxruntime"}
+]

@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The sun is a clock, and it stands behind the mountains. -->
+    <path android:pathData="M56,27a20,20 0,1 1,0 40a20,20 0,1 1,0 -40Z"><aapt:attr name="android:fillColor"><gradient android:startX="56" android:startY="27" android:endX="56" android:endY="67" android:startColor="#FFFFF3C4" android:endColor="#FFFF9A4A"/></aapt:attr></path>
+    <path android:pathData="M56,35.5L56,47L64,51.5" android:strokeColor="#FF7A2A4E" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+    <path android:pathData="M53,93L76,50.5Q77.5,48 79,50.5L102,93Z"><aapt:attr name="android:fillColor"><gradient android:startX="77" android:startY="48" android:endX="77" android:endY="84" android:startColor="#FFFF6F91" android:endColor="#FF8E3B8F"/></aapt:attr></path>
+    <path android:pathData="M10,90L39.6,43.4Q42,40 44.4,43.4L78,90Z"><aapt:attr name="android:fillColor"><gradient android:startX="42" android:startY="41" android:endX="42" android:endY="90" android:startColor="#FF7B5BFF" android:endColor="#FF2A1A6E"/></aapt:attr></path>
+    <path android:pathData="M31.6,56L39.6,43.4Q42,40 44.4,43.4L53.4,56L47.6,53L42.6,58.6L37.2,53.2Z" android:fillColor="#FFFFFFFF"/>
+</vector>
