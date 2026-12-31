@@ -1,0 +1,38 @@
+05:53:50 installed
+05:54:24 ui_home 1413201
+05:54:43 ui_next 1438918
+05:54:59 ui_browse 788418
+05:55:09 ui_browse2 898034
+05:55:19 ui_create 395091
+05:55:30 ui_settings 428220
+05:55:37 ui_settings2 365816
+05:56:01 tap Add to favourites at 643 1242
+05:56:09 use_heart 1460179
+05:56:09 favourites: name="favs">azure
+05:56:14 tap Use at 599 1345
+05:56:29 use_sheet 1450207
+05:56:32 tap Wallpaper only at 360 1449
+05:56:56 use_picker 1457933
+05:57:11 no Set wallpaper
+05:57:16 use_where 774717
+05:57:28 no Home and lock screens
+05:57:40 no Home screen and lock screen
+05:57:52 no Home screen & lock screen
+05:58:09 use_home 779581
+05:58:09 in use: "id":"azure"
+05:58:24 tap Every lock at 547 908
+05:58:26 use_every 372301
+05:58:26 mode: name="fresh" value="2"
+05:58:45 after lock 1: "id":"azure"
+05:58:46 use_after1 774929
+05:59:05 after lock 2: "id":"azure"
+05:59:05 use_after2 774914
+05:59:24 after lock 3: "id":"azure"
+05:59:25 use_after3 774269
+05:59:47 drawn 18
+05:59:59 drawn 38
+06:00:12 drawn 50
+06:00:42 release_home 295057
+06:00:58 release_browse 295057
+06:00:58 release alive: 5173
+06:00:58 done

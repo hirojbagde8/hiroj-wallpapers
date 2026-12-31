@@ -1,0 +1,73 @@
+--------- beginning of main
+12-31 05:53:52.301  2224  2326 I Hiroj   : update check: java.net.UnknownHostException: Unable to resolve host "github.com": No address associated with hostname
+--------- beginning of system
+12-31 05:54:28.344   554   615 E ActivityManager: Unable to freeze binder for 2380: -11
+--------- beginning of crash
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: FATAL EXCEPTION: main
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: Process: com.google.android.apps.nexuslauncher, PID: 1155
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: java.lang.NullPointerException: mNativeObject of Surface(name=TaskFragment{b9314d mode=fullscreen})/@0xa6ea54a is null. Have you called release() already?
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.view.SurfaceControl.checkNotReleased(SurfaceControl.java:1600)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.view.SurfaceControl.-$$Nest$mcheckNotReleased(Unknown Source:0)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.view.SurfaceControl$Transaction.reparent(SurfaceControl.java:3475)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at com.google.android.apps.nexuslauncher.overlay.d.a(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:25)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at com.google.android.apps.nexuslauncher.overlay.b.run(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:91)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-31 05:55:13.534   554   615 E ActivityManager: Unable to freeze binder for 3272: -11
+12-31 05:56:46.187   554  4576 E ActivityManager: ANR in com.android.wallpaper.livepicker (com.android.wallpaper.livepicker/.LiveWallpaperChange)
+12-31 05:56:46.187   554  4576 E ActivityManager: PID: 4551
+12-31 05:56:46.187   554  4576 E ActivityManager: Reason: Input dispatching timed out (638e1a7 com.android.wallpaper.livepicker/com.android.wallpaper.livepicker.LiveWallpaperChange (server) is not responding. Waited 5046ms for FocusEvent(hasFocus=true)).
+12-31 05:56:46.187   554  4576 E ActivityManager: Parent: com.android.wallpaper.livepicker/.LiveWallpaperChange
+12-31 05:56:46.187   554  4576 E ActivityManager: ErrorId: dc6ec259-4022-4ac1-9f8a-b2a271d03f79
+12-31 05:56:46.187   554  4576 E ActivityManager: Frozen: false
+12-31 05:56:46.187   554  4576 E ActivityManager: Load: 19.45 / 14.47 / 6.09
+12-31 05:56:46.187   554  4576 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-31 05:56:46.187   554  4576 E ActivityManager: some avg10=0.00 avg60=1.82 avg300=2.17 total=11151636
+12-31 05:56:46.187   554  4576 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=257603
+12-31 05:56:46.187   554  4576 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-31 05:56:46.187   554  4576 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+12-31 05:56:46.187   554  4576 E ActivityManager: some avg10=93.32 avg60=82.86 avg300=41.54 total=172052489
+12-31 05:56:46.187   554  4576 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+12-31 05:56:46.187   554  4576 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+12-31 05:56:46.187   554  4576 E ActivityManager: ----- Output from /proc/pressure/io -----
+12-31 05:56:46.187   554  4576 E ActivityManager: some avg10=21.81 avg60=15.03 avg300=7.78 total=34218988
+12-31 05:56:46.187   554  4576 E ActivityManager: full avg10=1.44 avg60=1.08 avg300=0.35 total=2120571
+12-31 05:56:46.187   554  4576 E ActivityManager: ----- End output from /proc/pressure/io -----
+12-31 05:56:46.187   554  4576 E ActivityManager: 
+12-31 05:56:46.187   554  4576 E ActivityManager: CPU usage from 184495ms to -2ms ago (2026-12-31 05:53:40.811 to 2026-12-31 05:56:45.308):
+12-31 05:56:46.187   554  4576 E ActivityManager:   20% 430/surfaceflinger: 0.5% user + 19% kernel / faults: 2917 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:   19% 403/android.hardware.graphics.composer3-service.ranchu: 0.3% user + 18% kernel / faults: 16 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:   13% 554/system_server: 9.9% user + 4% kernel / faults: 251355 minor 400 major
+12-31 05:56:46.187   554  4576 E ActivityManager:   2.8% 372/android.hardware.graphics.allocator@3.0-service.ranchu: 0% user + 2.7% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   2.4% 476/logcat: 0.1% user + 2.2% kernel / faults: 7 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:   1.1% 41/kworker/1:1-slub_flushwq: 0% user + 1.1% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   1% 380/android.hardware.sensors-service.multihal: 0.3% user + 0.6% kernel / faults: 31 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:   0.6% 139/logd: 0.2% user + 0.4% kernel / faults: 4584 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:   0.5% 199/jbd2/dm-46-8: 0% user + 0.5% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   0.5% 26/ksoftirqd/1: 0% user + 0.5% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager: 95% TOTAL: 32% user + 58% kernel + 1.2% iowait + 1.7% irq + 1% softirq
+12-31 05:56:46.187   554  4576 E ActivityManager: CPU usage from 87ms to 861ms later (2026-12-31 05:56:45.393 to 2026-12-31 05:56:46.167):
+12-31 05:56:46.187   554  4576 E ActivityManager:   20% 430/surfaceflinger: 0% user + 20% kernel / faults: 2 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:     13% 456/RegionSampling: 0% user + 13% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:     5.9% 438/RenderEngine: 0% user + 5.9% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:     1.4% 465/binder:430_3: 0% user + 1.4% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   11% 907/com.android.systemui: 1.5% user + 9.4% kernel / faults: 10 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:     11% 1023/RenderThread: 0% user + 11% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   9% 554/system_server: 1.5% user + 7.5% kernel / faults: 475 minor 1 major
+12-31 05:56:46.187   554  4576 E ActivityManager:     7.5% 4577/AnrAuxiliaryTas: 3% user + 4.5% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   27% 4551/com.android.wallpaper.livepicker: 0% user + 27% kernel / faults: 67 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:     27% 4564/RenderThread: 0% user + 27% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   27% 4570/screencap: 4.5% user + 22% kernel / faults: 80 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:     31% 4570/screencap: 4.5% user + 27% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   7.4% 2224/com.hiroj.wallpapers.debug: 2.4% user + 4.9% kernel / faults: 1 minor
+12-31 05:56:46.187   554  4576 E ActivityManager:     4.9% 2324/hiroj-gl: 0% user + 4.9% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   1.3% 11/kworker/u4:1-events_unbound: 0% user + 1.3% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager:   1.5% 563/kworker/0:4H-kverityd: 0% user + 1.5% kernel
+12-31 05:56:46.187   554  4576 E ActivityManager: 100% TOTAL: 10% user + 82% kernel + 1% iowait + 6.1% irq
+12-31 06:00:06.366  2224  5074 I Hiroj   : shots done

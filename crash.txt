@@ -1,0 +1,17 @@
+--------- beginning of crash
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: FATAL EXCEPTION: main
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: Process: com.google.android.apps.nexuslauncher, PID: 1155
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: java.lang.NullPointerException: mNativeObject of Surface(name=TaskFragment{b9314d mode=fullscreen})/@0xa6ea54a is null. Have you called release() already?
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.view.SurfaceControl.checkNotReleased(SurfaceControl.java:1600)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.view.SurfaceControl.-$$Nest$mcheckNotReleased(Unknown Source:0)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.view.SurfaceControl$Transaction.reparent(SurfaceControl.java:3475)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at com.google.android.apps.nexuslauncher.overlay.d.a(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:25)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at com.google.android.apps.nexuslauncher.overlay.b.run(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:91)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-31 05:54:44.850  1155  1155 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
