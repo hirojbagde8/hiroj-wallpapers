@@ -1,0 +1,5 @@
+numpy
+scipy
+pillow
+skia-python
+bpy  # only for form.py
