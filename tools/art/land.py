@@ -170,7 +170,7 @@ def dunes():
     return s
 
 
-@scene('Misty Pines', 'Nature', c1=-1, c2=-4794896, font='shoulders', weight=900, size=.94, stretch=1.65, y=.27, fx=1)
+@scene('Misty Pines', 'Nature', c1=-15778235, c2=-11629426, font='shoulders', weight=900, size=.94, stretch=1.65, y=.27, fx=1)
 def pines():
     s = Scene(ramp(V, (0, '#8fb6b8'), (.25, '#bcd6cf'), (.5, '#e6ead6'), (1, '#dfe7d6')))
     s.add(halo(700, 620, 320, 2)[..., None] * hexc('#fff2cf') * .5)

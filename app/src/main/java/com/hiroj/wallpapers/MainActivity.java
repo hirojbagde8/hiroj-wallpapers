@@ -744,7 +744,7 @@ public class MainActivity extends Activity {
         p = pane(c, "Wallpaper");
         small(p, "Change by itself", 0);
         add(p, new Ui.Seg(this, new String[]{"Off", "Every day", "Every lock"}, P.i(P.FRESH, Shuffle.OFF), Shuffle::mode), 8);
-        small(p, "Picks from your favourites, or from all of them until you have two.", 8);
+        small(p, "Picks from your favourites. With fewer than two hearts, it picks from all.", 8);
         LinearLayout still = chips(Ui.chip(this, "Set a still lock photo", false, () -> new Use(this, root, looks.get(at).copy()).photo()));
         add(p, still, 18);
         small(p, "For phones that refuse a live lock screen", 6);

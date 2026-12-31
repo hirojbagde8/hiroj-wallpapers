@@ -284,7 +284,7 @@ def gold():
     return assemble('gold', build, bg, glow=.3)
 
 
-@scene('Glass Orbs', c1=-1, c2=-1, font='outfit', weight=800, size=.94, stretch=1.5, y=.245, fx=1, material=1, glass=.15)
+@scene('Glass Orbs', c1=-1, c2=-12052, font='outfit', weight=800, size=.94, stretch=1.5, y=.245, fx=1)
 def orbs():
     bg = ramp(np.clip(V * .8 + U * .35 - .08 + (fbm(1.3, 5, 2) - .5) * .35, 0, 1), (0, '#1b2cff'), (.28, '#7a3cff'), (.52, '#ff4fa8'), (.75, '#ff9a5a'), (1, '#ffe08a'))
     bg = bg * (.92 + .16 * disc(860, 1560, 420, 500))[..., None]

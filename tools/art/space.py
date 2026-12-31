@@ -250,7 +250,7 @@ def ember():
     return s
 
 
-@scene('Total Eclipse', c1=-1, c2=-9040, font='outfit', weight=700, size=.90, stretch=1.45, y=.205, fx=4, material=1, glass=.2)
+@scene('Total Eclipse', c1=-1, c2=-13942, font='outfit', weight=700, size=.90, stretch=1.45, y=.215, fx=4)
 def corona():
     s = Scene(hexc('#030308'))
     s.add(stars(1000, 15) * .8)
